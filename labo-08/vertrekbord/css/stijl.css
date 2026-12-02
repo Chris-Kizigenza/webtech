@@ -2,15 +2,165 @@
 
 /* === tokens: a dark board === */
 :root {
+    --color-background: hsl(210 30% 10%);
+    --color-ink: hsl(45 30% 92%);
+    --color-muted: hsl(210 10% 65%);
+    --color-accent: hsl(45 95% 55%);
+    --color-line: hsl(210 15% 25%);
 
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+
+    --font-text: Atkinson Hyperlegible;
+
+    --duur: 200ms;
+    --curve: ease-out;
 }
 
-/* === base: header, list, footer at the bottom (4.7) === */
+body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-text);
+    min-height: 100svh;
+    padding: var(--space-l);
+    display: grid; 
+    grid-template-rows: auto 1fr auto;
+}
 
-/* === the live dot: a pseudo-element that pulses (8.4, 8.6) === */
+.naam {
+    font-size: var(--text-s);
+    color: var(--color-muted);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
 
-/* === the departures === */
+h1 {
+    font-size: var(--text-xxl);
+    font-weight: bold;
+    line-height: 1.1;
+    padding: var(--text-s) 0;
+}
 
-/* === the loading ring and the extra departure (8.4) === */
+.live {
+    font-size: var(--text-s);
+    color: var(--color-accent);
+    font-weight: bold; 
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.live::before {
+    content: "";
+    background-color: var(--color-accent);
+    display: inline-block;
+    height: 0.6em;
+    width: 0.6em;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    margin-right: var(--space-xs);
+    animation: pulseren 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseren {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+}
+
+ol {
+    list-style: none;
+}
+
+main {
+    padding-top: var(--space-l);
+}
+
+.vertrek {
+    display: grid; 
+    grid-template-columns: 6rem 1fr auto;
+    gap: var(--space-m);
+    padding-top: var(--space-m);
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--color-line);
+    align-items: center; 
+}
+
+.tijd {
+    font-size: var(--text-xl);
+    font-weight: bold; 
+}
+
+.naar {
+    font-size: var(--text-l);
+}
+
+.status {
+    font-size: var(--text-s);
+    color: var(--color-muted);
+}
+
+.vertrokken {
+    opacity: 0.45;
+}
+
+.extra {
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+
+.laden:before {
+    content: "";
+    display: inline-block;
+    height: 1em;
+    width: 1em;
+    border-radius: 50%;
+    border: 3px solid var(--color-line);
+    border-top-color: var(--color-accent);
+    animation: draaien 1s linear infinite; 
+    margin-right: var(--space-xs); 
+}
+
+.nieuw {
+    animation: binnenkomen 300ms var(--curve) 1 forwards;
+}
+
+@keyframes binnenkomen {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+}
+
+@keyframes draaien {
+    to { transform: rotate(360deg); }
+}
+
+footer {
+    color: var(--color-muted);
+    padding-top: var(--space-l);
+    font-size: var(--text-s);
+}
+
 
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
+

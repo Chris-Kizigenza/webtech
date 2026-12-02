@@ -2,7 +2,49 @@
 
 /* === tokens: colours, one duration and one curve (8.1) === */
 :root {
+    --color-background: hsl(47 20% 92%);
+    --color-yellow: hsl(50 88% 61%);
+    --color-orange: hsl(27 67% 48%);
+    --color-red: hsl(8 72% 35%);
+    --color-bordeaux: hsl(2 80% 25%);
 
+    --duur: 8s;
+    --curve: ease-in-out;
+}
+
+.piste {
+    height: 100svh; 
+    background-color: var(--color-background);
+    position: relative; 
+}
+
+.blok {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 50%;
+    width: 50%;
+    background-color: var(--color-yellow);
+    animation: beweging var(--duur) var(--curve) infinite;
+}
+
+@keyframes beweging {
+  0%, 100% {
+    transform: translate(0, 0);
+    background-color: var(--color-yellow);
+  }
+  25% {
+    transform: translate(100%, 0);
+    background-color: var(--color-orange);
+  }
+  50% {
+    transform: translate(100%, 100%);
+    background-color: var(--color-red);
+  }
+  75% {
+    transform: translate(0, 100%);
+    background-color: var(--color-bordeaux);
+  }
 }
 
 /* === the stage fills the window === */
@@ -11,4 +53,14 @@
 
 /* === keyframes: four stops, a place and a colour each === */
 
-/* === reduced motion (8.5) === */
+
+
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}

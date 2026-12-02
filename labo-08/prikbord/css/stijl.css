@@ -2,26 +2,184 @@
 
 /* === tokens: colours, fonts, sizes, and one duration and one curve (8.1) === */
 :root {
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+
+    --color-surface: hsl(40 30% 96%);
+    --color-board: hsl(28 35% 58%);
+    --color-paper: hsl(50 90% 90%);
+    --color-ink: hsl(25 30% 15%);
+    --color-muted: hsl(25 15% 35%);
+    --color-accent: hsl(355 70% 42%);
+    
+    --font-headings: Fraunces;
+    --font-text: Atkinson Hyperlegible;
+    --line-height: 1.5;
+
+    --duur: 200ms;
+    --curve: ease-out;
+}
+
+body {
+    font-family: var(--font-text);
+    line-height: var(--line-height);
+    background-color: var(--color-surface);
+}
+
+h1, h2 {
+    font-family: var(--font-headings);
+}
+
+.kop {
+    padding: var(--space-l);
+}
+
+.naam {
+    font-size: var(--text-s);
+    color: var(--color-muted);
+    font-weight: bold; 
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+h1 {
+    font-size: var(--text-xxl);
+    line-height: 1.1;
+}
+
+ul {
+    list-style: none;
+}
+
+.bord {
+    background-color: var(--color-board);
+    padding: var(--space-xl) var(--space-l);
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-l);
+}
+
+.briefje {
+    background-color: var(--color-paper);
+    padding-top: var(--space-l);
+    padding-left: var(--space-m);
+    padding-right: var(--space-m);
+    padding-bottom: var(--space-m);
+    box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.2);
+    position: relative; 
+}
+
+.briefje::before {
+    content:"";
+    position: absolute;
+    background-color: var(--color-accent);
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    top: -0.5rem;
+    left: 50%;
+}
+
+.briefje:nth-child(3)::before {
+    top: -0.5rem;
+    left: 5%;
+}
+
+h2 {
+    font-size: var(--text-l);
+    line-height: 1.3;
+    padding-bottom: var(--space-s);
+}
+
+.briefje p:not(.stempel) {
+    padding-bottom: var(--space-m);
+}
+
+.briefje a {
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+.briefje:nth-child(1) {
+    transform: rotate(-3deg);
+}
+
+.briefje:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.briefje:nth-child(3) {
+    transform: rotate(5deg);
+    transform-origin: top left;
+}
+
+.briefje:nth-child(4) {
+    transform: rotate(-2deg);
+}
+
+.stempel {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+    font-size: var(--text-s);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: var(--space-xs) var(--space-s);
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(25%, -50%) rotate(12deg);
 
 }
 
-/* === base, header === */
 
-/* === the board: a grid of notes === */
 
-/* === a note: the transition on the base state (8.2); every note turned a little (8.3) === */
 
-/* === the pin: a pseudo-element centred on the top edge (8.6, 8.3) === */
-
-/* === the stamp: move first, turn second (8.3) === */
-
-/* === focus exists on every device: outside the hover query === */
-
-/* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
+    .briefje:hover {
+        transform:rotate(0deg) scale(1.05);
+        box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.3);
+    }
+    
+    .briefje a:hover {
+        color: var(--color-ink);
+    }
 
 }
 
-/* === footer === */
+.briefje a:focus-visible{
+    color: var(--color-ink);
+ }
 
-/* === reduced motion (8.5) === */
+
+.briefje:focus-within {
+        transform:rotate(0deg) scale(1.05);
+        box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.3);
+    }
+
+
+footer {
+    padding: var(--space-m) var(--space-l);
+    color: var(--color-muted);
+    font-size: var(--text-s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}

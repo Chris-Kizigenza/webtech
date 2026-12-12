@@ -3,6 +3,88 @@
 /* === tokens: a picture has no roles, so name each token after its colour === */
 :root {
 
+    --cream: hsl(42 70% 93%);
+    --ink: hsl(45 20% 15%);
+    --marine: hsl(225 90% 32%);
+    --yellow: hsl(47 100% 50%);
+    --sand: hsl(36 60% 88%);
+    --red: hsl(2 100% 61%);
+    --blue: hsl(224 80% 47%);
+    --sky: hsl(225 82% 57%);
+    --white: hsl(48 100% 98%);
+    --black: hsl(0 0% 0%); 
+}
+
+.doek {
+    min-height: 100svh; 
+    display: grid; 
+    grid-template-columns: 10% 24% 6% 1fr;
+}
+
+.rand {
+    display: grid; 
+    grid-template-rows: 1fr 7.5rem 18rem;
+}
+
+.snippers {
+    background: var(--cream);
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-around; 
+    align-items: center; 
+    overflow: hidden;   
+}
+
+.snippers span {
+    display: inline-block;
+    background: var(--ink);
+    width: 4.5rem;
+    height: 1rem;
+}
+
+.snippers span:nth-child(1) { transform: rotate(-50deg); }
+.snippers span:nth-child(2) { transform: rotate(0deg); }
+.snippers span:nth-child(3) { transform: rotate(55deg); }
+.snippers span:nth-child(4) { transform: rotate(-30deg); }
+.snippers span:nth-child(5) { transform: rotate(65deg); }
+.snippers span:nth-child(6) { transform: rotate(-20deg); }
+
+.banden {
+    background-image: repeating-linear-gradient(
+        var(--marine) 0 2.5rem,
+        var(--cream) 2.5rem 5rem
+    );
+}
+
+.hoek {
+    background-image: repeating-linear-gradient(
+        135deg,
+        var(--yellow) 0 6rem,
+        var(--sand) 6rem 9rem
+    );
+}
+
+.breed {
+    background-image: repeating-linear-gradient(
+        135deg,
+        var(--red) 0 6rem,
+        var(--blue) 6rem 12rem
+    )
+}
+
+.blokken {
+    background-image: repeating-linear-gradient(
+        var(--black) 0 3.5rem,
+        var(--white) 3.5rem 7rem
+    )
+}
+
+.fijn {
+    background-image: repeating-linear-gradient(
+        135deg, 
+        var(--sky) 0 3rem,
+        var(--white) 3rem 6rem
+    )
 }
 
 /* === the canvas: four columns that fill the window (4.5) === */

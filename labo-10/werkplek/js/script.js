@@ -1,1 +1,1 @@
-console.log("Hallo vanuit script.js");
+console.og("Hallo vanuit script.js");
